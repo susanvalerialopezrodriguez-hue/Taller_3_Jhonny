@@ -2,6 +2,7 @@
 import { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
+
 export default function HomeScreen() {
   const [cantidad, setCantidad] = useState(1);
 
@@ -64,6 +65,15 @@ const styles = StyleSheet.create({
     padding: 20,
   },
 
+  titulo : {
+    marginBottom: 20,
+    borderRadius: 10,
+    width: '100%',
+    alignItems: 'center',
+    borderWidth: 1,
+    borderColor: '#ccc'
+  },
+
   card: {
     backgroundColor: '#ffffff',
     width: '100%',
@@ -87,6 +97,8 @@ const styles = StyleSheet.create({
 
   precio: {
     fontSize: 16,
+    opacity: 0.7,
+    marginVertical: 10,
     color: '#666',
     marginBottom: 15,
   },
@@ -100,19 +112,20 @@ const styles = StyleSheet.create({
   controles: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 20,
+    gap: 15,
+    backgroundColor: 'transparent'
   },
 
   boton: {
     backgroundColor: '#2e7d32',
-    paddingHorizontal: 18,
+    paddingHorizontal: 15,
     paddingVertical: 8,
     borderRadius: 5,
   },
 
   textoBoton: {
     color: '#fff',
-    fontSize: 22,
+    fontSize: 18,
     fontWeight: 'bold',
   },
 
@@ -127,4 +140,10 @@ const styles = StyleSheet.create({
     color: '#2e7d32',
     marginTop: 25,
   },
+
+  cantidadTexto: {
+    fontSize: 18, 
+    marginHorizontal: 10
+  }
+  
 });
