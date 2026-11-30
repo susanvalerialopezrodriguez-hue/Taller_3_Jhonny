@@ -29,6 +29,21 @@ export default function HomeScreen() {
         </ThemedText>
 
         <ThemedView style={styles.controles}>
+           
+        <ThemedView style={styles.resumenCard}>
+          <ThemedText type="smallBold">
+            Resumen del Pedido
+          </ThemedText>
+
+          <ThemedText>
+            Cantidad total: {cantidad}
+          </ThemedText>
+
+          <ThemedText>
+            Total a pagar: $ {total.toLocaleString('es-CO')} COP
+          </ThemedText>
+        </ThemedView>
+
 
           <Pressable
             style={styles.boton}
@@ -125,6 +140,16 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
     color: '#2e7d32',
     marginTop: 25
-  }
+  },
+
+  resumenCard: {
+    marginTop: 20,
+    padding: 15,
+    borderRadius: 8,
+    width: '100%',
+    borderStyle: 'dashed',
+    borderWidth: 1,
+    borderColor: '#2e7d32',
+  },
 
 });
