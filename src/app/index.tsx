@@ -7,7 +7,6 @@ import { HintRow } from '@/components/hint-row';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 import { WebBadge } from '@/components/web-badge';
-import { BottomTabInset, MaxContentWidth, Spacing } from '@/constants/theme';
 
 function getDevMenuHint() {
   if (Platform.OS === 'web') {
@@ -62,37 +61,67 @@ export default function HomeScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    justifyContent: 'center',
-    flexDirection: 'row',
+
+ container: {
+    flex: 1, 
+    backgroundColor: '#f5f5f5', 
+    alignItems: 'center', 
+    justifyContent: 'center', 
+    padding: 20 
   },
-  safeArea: {
-    flex: 1,
-    paddingHorizontal: Spacing.four,
-    alignItems: 'center',
-    gap: Spacing.three,
-    paddingBottom: BottomTabInset + Spacing.three,
-    maxWidth: MaxContentWidth,
+
+  titulo: { 
+    fontSize: 24, 
+    fontWeight: 'bold', 
+    marginBottom: 20, 
+    color: '#333' 
   },
-  heroSection: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    flex: 1,
-    paddingHorizontal: Spacing.four,
-    gap: Spacing.four,
+
+  card: { 
+    backgroundColor: '#fff', 
+    padding: 20, 
+    borderRadius: 10, 
+    width: '100%', 
+    alignItems: 'center', 
+    shadowColor: '#000', 
+    shadowOpacity: 0.1, 
+    elevation: 3 
   },
-  title: {
-    textAlign: 'center',
+
+  nombreProducto: { 
+    fontSize: 18, 
+    fontWeight: '600', 
+    marginBottom: 5 
   },
-  code: {
-    textTransform: 'uppercase',
+
+  precio: { 
+    fontSize: 16, 
+    color: '#666', 
+    marginBottom: 15 
   },
-  stepContainer: {
-    gap: Spacing.three,
-    alignSelf: 'stretch',
-    paddingHorizontal: Spacing.three,
-    paddingVertical: Spacing.four,
-    borderRadius: Spacing.four,
+  
+  controles: { 
+    flexDirection: 'row', 
+    alignItems: 'center', 
+    gap: 15 
   },
+
+  boton: { 
+    backgroundColor: '#2e7d32', 
+    paddingHorizontal: 15, 
+    paddingVertical: 8, 
+    borderRadius: 5 
+  },
+
+  textoBoton: { 
+    color: '#fff', 
+    fontSize: 18, 
+    fontWeight: 'bold' 
+  },
+
+  cantidadTexto: { 
+    fontSize: 18, 
+    fontWeight: 'bold', 
+    marginHorizontal: 10 
+  }
 });
