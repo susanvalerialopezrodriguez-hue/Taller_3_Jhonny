@@ -1,7 +1,9 @@
 
 import { useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet } from 'react-native';
 
+import { ThemedText } from '@/components/themed-text';
+import { ThemedView } from '@/components/themed-view';
 
 export default function HomeScreen() {
   const [cantidad, setCantidad] = useState(1);
@@ -10,96 +12,80 @@ export default function HomeScreen() {
   const total = precio * cantidad;
 
   return (
-    <View style={styles.container}>
+    <ThemedView style={styles.container}>
 
-      <View style={styles.card}>
+      <ThemedView style={styles.card}>
 
-        <Text style={styles.nombreProducto}>
+        <ThemedText style={styles.nombreProducto}>
           Producto de ejemplo
-        </Text>
+        </ThemedText>
 
-        <Text style={styles.precio}>
+        <ThemedText style={styles.precio}>
           Precio: ${precio.toLocaleString('es-CO')}
-        </Text>
+        </ThemedText>
 
-        <Text style={styles.cantidad}>
+        <ThemedText style={styles.cantidad}>
           Cantidad: {cantidad}
-        </Text>
+        </ThemedText>
 
-        <View style={styles.controles}>
+        <ThemedView style={styles.controles}>
 
           <Pressable
             style={styles.boton}
             onPress={() => setCantidad(Math.max(1, cantidad - 1))}
           >
-            <Text style={styles.textoBoton}>-</Text>
+            <ThemedText style={styles.textoBoton}>-</ThemedText>
           </Pressable>
 
-          <Text style={styles.numero}>{cantidad}</Text>
+          <ThemedText style={styles.numero}>
+            {cantidad}
+          </ThemedText>
 
           <Pressable
             style={styles.boton}
             onPress={() => setCantidad(cantidad + 1)}
           >
-            <Text style={styles.textoBoton}>+</Text>
+            <ThemedText style={styles.textoBoton}>+</ThemedText>
           </Pressable>
 
-        </View>
+        </ThemedView>
 
-        <Text style={styles.total}>
+        <ThemedText style={styles.total}>
           Total: ${total.toLocaleString('es-CO')}
-        </Text>
+        </ThemedText>
 
-      </View>
+      </ThemedView>
 
-    </View>
+    </ThemedView>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f5f5f5',
     alignItems: 'center',
     justifyContent: 'center',
     padding: 20,
   },
 
-  titulo : {
-    marginBottom: 20,
-    borderRadius: 10,
-    width: '100%',
-    alignItems: 'center',
-    borderWidth: 1,
-    borderColor: '#ccc'
-  },
-
   card: {
-    backgroundColor: '#ffffff',
     width: '100%',
     padding: 25,
     borderRadius: 15,
     alignItems: 'center',
-
-    elevation: 5,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 3 },
-    shadowOpacity: 0.15,
-    shadowRadius: 6,
+    borderWidth: 1,
+    borderColor: '#888888',
   },
 
   nombreProducto: {
     fontSize: 20,
     fontWeight: 'bold',
     marginBottom: 15,
-    color: '#333',
   },
 
   precio: {
     fontSize: 16,
     opacity: 0.7,
-    marginVertical: 10,
-    color: '#666',
     marginBottom: 15,
   },
 
@@ -113,7 +99,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 15,
-    backgroundColor: 'transparent'
+    backgroundColor: 'transparent',
   },
 
   boton: {
@@ -124,7 +110,7 @@ const styles = StyleSheet.create({
   },
 
   textoBoton: {
-    color: '#fff',
+    color: '#ffffff',
     fontSize: 18,
     fontWeight: 'bold',
   },
@@ -138,12 +124,7 @@ const styles = StyleSheet.create({
     fontSize: 20,
     fontWeight: 'bold',
     color: '#2e7d32',
-    marginTop: 25,
-  },
-
-  cantidadTexto: {
-    fontSize: 18, 
-    marginHorizontal: 10
+    marginTop: 25
   }
-  
+
 });
