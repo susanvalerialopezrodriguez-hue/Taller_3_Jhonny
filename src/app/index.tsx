@@ -21,7 +21,7 @@ export default function HomeScreen() {
         </ThemedText>
 
         <ThemedText style={styles.precio}>
-          Precio: ${precio.toLocaleString('es-CO')}
+          Precio: ${precio.toLocaleString('es-CO')} 
         </ThemedText>
 
         <ThemedText style={styles.cantidad}>
