@@ -149,5 +149,5 @@ const styles = StyleSheet.create({
     borderColor: '#2e7d32',
     gap: 8,
   },
-  
+
 });
